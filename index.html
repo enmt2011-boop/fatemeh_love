@@ -8,15 +8,19 @@
 
 <style>
 *{box-sizing:border-box}
+
 body{
- margin:0;min-height:100vh;color:white;
+ margin:0;
+ min-height:100vh;
+ color:white;
  font-family:Tahoma,sans-serif;
  background:
- radial-gradient(circle at 15% 15%,#60102e,transparent 40%),
- radial-gradient(circle at 90% 80%,#291044,transparent 40%),
- #08070c;
+ linear-gradient(rgba(8,5,15,.65),rgba(8,5,15,.75)),
+ url("background.jpg") center center / cover fixed no-repeat;
  overflow-x:hidden;
 }
+
+/* صفحه ورود - بدون تغییر */
 #intro{
  position:fixed;inset:0;z-index:10;
  display:flex;align-items:center;justify-content:center;
@@ -25,11 +29,14 @@ body{
  transition:.8s;
 }
 #intro.hide{opacity:0;visibility:hidden}
+
 .small{color:#ff9ab9;letter-spacing:2px;font-size:12px}
+
 h1{
  font-size:clamp(35px,9vw,65px);
  text-shadow:0 0 25px #ff174f;
 }
+
 button{
  border:1px solid #ff527b;color:white;
  background:linear-gradient(120deg,#a50038,#5c174c);
@@ -39,37 +46,51 @@ button{
  margin:5px;transition:.3s;
 }
 button:active{transform:scale(.95)}
+
 main{
  width:min(94%,650px);
  margin:35px auto;text-align:center;
 }
+
 .card{
- padding:25px 18px;border:1px solid #ffffff25;
- border-radius:25px;background:#ffffff0b;
+ padding:25px 18px;
+ border:1px solid #ffffff35;
+ border-radius:25px;
+ background:rgba(15,8,20,.48);
  backdrop-filter:blur(15px);
- box-shadow:0 0 45px #a0003820;
+ -webkit-backdrop-filter:blur(15px);
+ box-shadow:0 0 45px #a0003840;
 }
+
 .heart{
  font-size:52px;display:inline-block;
  animation:pulse 1.5s infinite;
  filter:drop-shadow(0 0 15px #ff174f);
 }
 @keyframes pulse{50%{transform:scale(1.2)}}
+
 h2{font-size:30px;color:#ffb1c8}
 p{line-height:2.2;color:#f2dce5}
 .names{font-size:22px;color:#ff9bb9;margin:20px}
-.buttons{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+.buttons{
+ display:flex;gap:10px;
+ justify-content:center;flex-wrap:wrap
+}
+
 .panel{
  display:none;margin-top:22px;padding:22px 15px;
- border-radius:20px;background:#250d1b;
+ border-radius:20px;background:#250d1be8;
  border:1px solid #ff527b66;
  animation:appear .6s ease;
 }
 .panel.show{display:block}
+
 @keyframes appear{
  from{opacity:0;transform:translateY(20px)}
  to{opacity:1;transform:translateY(0)}
 }
+
 .signature{color:#ff9bb9;margin-top:20px}
 
 /* دختر کارتونی */
@@ -79,72 +100,97 @@ p{line-height:2.2;color:#f2dce5}
  animation:bounce 2s infinite ease-in-out;
 }
 @keyframes bounce{50%{transform:translateY(-9px)}}
+
 .girl-hair{
  position:absolute;width:91px;height:100px;
  background:#46221e;border-radius:48% 48% 38% 38%;
  top:7px;left:27px;z-index:1;
 }
+
 .girl-face{
  position:absolute;width:76px;height:78px;
  background:#ffd2b5;border-radius:50%;
  top:18px;left:34px;z-index:2;
  box-shadow:inset 0 -4px #f4b99e;
 }
+
 .girl-fringe{
  position:absolute;top:15px;left:40px;
  width:64px;height:28px;background:#46221e;
  border-radius:50% 50% 40% 40%;z-index:3;
 }
+
 .girl-eyes{
  position:absolute;top:49px;left:52px;
  font-size:15px;color:#36201e;z-index:4;
 }
+
 .girl-cheeks{
  position:absolute;top:62px;left:43px;
  color:#f18a9a;font-size:12px;z-index:4;
 }
+
 .girl-smile{
  position:absolute;top:69px;left:65px;
  color:#ad5262;z-index:4;
 }
+
 .girl-body{
  position:absolute;width:73px;height:65px;
  background:#ff75a7;border-radius:25px 25px 12px 12px;
  top:94px;left:35px;z-index:2;
 }
+
 .girl-arm{
  position:absolute;top:91px;left:94px;
  font-size:32px;transform-origin:bottom left;
  animation:wave .7s infinite alternate;z-index:5;
 }
+
 @keyframes wave{
  from{transform:rotate(-25deg)}
  to{transform:rotate(25deg)}
 }
+
 .girl-bow{
  position:absolute;top:0;left:86px;
  font-size:28px;z-index:5;
 }
+
 .girl-heart{
  position:absolute;top:120px;left:0;
  animation:float 2s infinite;
 }
+
 @keyframes float{50%{transform:translateY(-12px)}}
 
-footer{font-size:11px;color:#977889;margin:30px 0}
+footer{
+ font-size:11px;color:#e5b7cc;
+ margin:30px 0;
+}
+
 .float-heart{
  position:fixed;bottom:-30px;
- pointer-events:none;z-index:-1;
+ pointer-events:none;z-index:1;
  animation:floatUp linear forwards;
 }
+
 @keyframes floatUp{
  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+/* نمایش بهتر در موبایل */
+@media(max-width:600px){
+ body{background-attachment:scroll}
+ main{margin:20px auto}
+ .card{padding:22px 14px}
 }
 </style>
 </head>
 
 <body>
 
+<!-- صفحه ورود بدون تغییر -->
 <div id="intro">
  <div class="small">A SPECIAL WORLD FOR YOU</div>
  <div class="heart">❤️</div>
@@ -155,7 +201,6 @@ footer{font-size:11px;color:#977889;margin:30px 0}
 
 <main>
 
-<!-- دختر کارتونی -->
 <div class="girl">
  <div class="girl-hair"></div>
  <div class="girl-face"></div>
@@ -212,24 +257,30 @@ footer{font-size:11px;color:#977889;margin:30px 0}
 </div>
 
 <footer>MADE WITH LOVE BY MOHAMMAD TAHA ❤️</footer>
+
 </main>
 
 <script>
 function enterSite(){
  document.getElementById("intro").classList.add("hide");
 }
+
 function togglePanel(id){
  const panel=document.getElementById(id);
  panel.classList.toggle("show");
+
  document.querySelectorAll(".panel").forEach(p=>{
   if(p.id!==id)p.classList.remove("show");
  });
 }
+
 function surprise(){
  document.getElementById("surprise").classList.add("show");
  document.getElementById("letter").classList.remove("show");
+
  for(let i=0;i<20;i++)createHeart();
 }
+
 function createHeart(){
  const h=document.createElement("div");
  h.className="float-heart";
@@ -237,9 +288,11 @@ function createHeart(){
  h.style.left=Math.random()*100+"vw";
  h.style.fontSize=(15+Math.random()*22)+"px";
  h.style.animationDuration=(4+Math.random()*4)+"s";
+
  document.body.appendChild(h);
  setTimeout(()=>h.remove(),8500);
 }
+
 setInterval(createHeart,650);
 </script>
 
