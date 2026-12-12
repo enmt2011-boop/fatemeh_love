@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>یه پیام از ته قلبم ❤️</title>
+<style>
+*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at top,#ffe5ef,#ffc1d6 45%,#f78eaf);font-family:Tahoma,Arial,sans-serif;color:#7a2147}
+.card{position:relative;z-index:2;width:min(90%,430px);padding:38px 25px;border:1px solid #ffffffa8;border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #a8325b33;text-align:center;backdrop-filter:blur(8px)}
+.big{font-size:76px;line-height:1.2;animation:pulse 1.4s infinite}.small{font-size:18px;line-height:2;color:#85405d}.title{font-size:29px;margin:12px 0;color:#bd3267}.btn{border:0;border-radius:999px;padding:13px 25px;margin-top:12px;background:#e84e83;color:white;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 7px 18px #e84e8355}.btn:active{transform:scale(.97)}#message{display:none;margin-top:20px;padding:15px;border-radius:18px;background:#fff0f5;font-size:18px;line-height:2;animation:pop .4s ease}
+.heart{position:fixed;bottom:-50px;color:#fff9;font-size:22px;animation:float linear infinite;pointer-events:none}
+@keyframes pulse{50%{transform:scale(1.13)}}@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="big">❤️</div>
+  <h1 class="title">یه چیزی می‌خواستم بهت بگم...</h1>
+  <p class="small">بین این همه آدم، تو یه جای خاص توی قلب من داری. ✨</p>
+  <button class="btn" onclick="document.getElementById('message').style.display='block';this.textContent='❤️ دوستت دارم ❤️'">اینجا رو لمس کن</button>
+  <div id="message">دوست دارم؛ نه فقط برای لحظه‌های قشنگ،<br>بلکه چون بودنت روزای معمولی رو هم قشنگ‌تر می‌کنه. 💗<br>ممنون که هستی!</div>
+</div>
+<script>
+for(let i=0;i<24;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','💗','💕'][i%4];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*14)+'s';h.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(h)}
+</script>
+</body>
+</html>
