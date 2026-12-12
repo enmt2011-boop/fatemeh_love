@@ -1,27 +1,208 @@
-<!doctype html>
+
+<!DOCTYPE html>
 <html lang="fa" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>یه پیام از ته قلبم ❤️</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>محمد طاها ❤️ فاطمه</title>
+
 <style>
-*{box-sizing:border-box} body{margin:0;min-height:100vh;overflow:hidden;display:grid;place-items:center;background:radial-gradient(circle at top,#ffe5ef,#ffc1d6 45%,#f78eaf);font-family:Tahoma,Arial,sans-serif;color:#7a2147}
-.card{position:relative;z-index:2;width:min(90%,430px);padding:38px 25px;border:1px solid #ffffffa8;border-radius:28px;background:#ffffffd9;box-shadow:0 18px 55px #a8325b33;text-align:center;backdrop-filter:blur(8px)}
-.big{font-size:76px;line-height:1.2;animation:pulse 1.4s infinite}.small{font-size:18px;line-height:2;color:#85405d}.title{font-size:29px;margin:12px 0;color:#bd3267}.btn{border:0;border-radius:999px;padding:13px 25px;margin-top:12px;background:#e84e83;color:white;font-size:17px;font-weight:bold;cursor:pointer;box-shadow:0 7px 18px #e84e8355}.btn:active{transform:scale(.97)}#message{display:none;margin-top:20px;padding:15px;border-radius:18px;background:#fff0f5;font-size:18px;line-height:2;animation:pop .4s ease}
-.heart{position:fixed;bottom:-50px;color:#fff9;font-size:22px;animation:float linear infinite;pointer-events:none}
-@keyframes pulse{50%{transform:scale(1.13)}}@keyframes float{to{transform:translateY(-115vh) rotate(25deg);opacity:0}}@keyframes pop{from{opacity:0;transform:scale(.8)}to{opacity:1;transform:scale(1)}}
+*{box-sizing:border-box}
+
+body{
+ margin:0;
+ min-height:100vh;
+ background:radial-gradient(circle at top,#66204f,#170d25 75%);
+ font-family:Tahoma,sans-serif;
+ color:white;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ overflow-x:hidden;
+ padding:20px;
+}
+
+.stars{
+ position:fixed;
+ inset:0;
+ background-image:radial-gradient(#fff 1px,transparent 1px);
+ background-size:55px 55px;
+ opacity:.3;
+ pointer-events:none;
+}
+
+.container{
+ position:relative;
+ z-index:2;
+ width:100%;
+ max-width:440px;
+ text-align:center;
+ padding:30px 20px;
+ border:1px solid #ffffff35;
+ border-radius:30px;
+ background:#ffffff12;
+ backdrop-filter:blur(15px);
+ box-shadow:0 0 50px #ff4c9b30;
+}
+
+.small{
+ color:#ffb5d8;
+ letter-spacing:3px;
+ font-size:12px;
+}
+
+.heart{
+ font-size:90px;
+ margin:20px;
+ animation:beat 1.1s infinite;
+ filter:drop-shadow(0 0 20px #ff4b9b);
+ cursor:pointer;
+}
+
+h1{
+ color:#ffc3df;
+ font-size:32px;
+}
+
+.names{
+ font-size:20px;
+ color:#fff;
+ margin:20px 0;
+}
+
+p{
+ line-height:2.2;
+ color:#f8dbea;
+}
+
+button{
+ border:0;
+ padding:14px 23px;
+ border-radius:30px;
+ background:linear-gradient(90deg,#ff4b9b,#a64dce);
+ color:white;
+ font-size:15px;
+ font-weight:bold;
+ margin:8px;
+ cursor:pointer;
+}
+
+button:active{transform:scale(.94)}
+
+.letter{
+ display:none;
+ margin-top:20px;
+ padding:20px;
+ border-radius:20px;
+ background:#ffffff15;
+ line-height:2.3;
+ animation:appear .8s ease;
+}
+
+.footer{
+ margin-top:25px;
+ font-size:12px;
+ color:#ffb5d8;
+}
+
+.floating{
+ position:fixed;
+ bottom:-40px;
+ pointer-events:none;
+ animation:rise linear forwards;
+}
+
+@keyframes beat{
+ 50%{transform:scale(1.2)}
+}
+
+@keyframes rise{
+ to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+}
+
+@keyframes appear{
+ from{opacity:0;transform:translateY(20px)}
+ to{opacity:1;transform:translateY(0)}
+}
 </style>
 </head>
+
 <body>
-<div class="card">
-  <div class="big">❤️</div>
-  <h1 class="title">یه چیزی می‌خواستم بهت بگم...</h1>
-  <p class="small">بین این همه آدم، تو یه جای خاص توی قلب من داری. ✨</p>
-  <button class="btn" onclick="document.getElementById('message').style.display='block';this.textContent='❤️ دوستت دارم ❤️'">اینجا رو لمس کن</button>
-  <div id="message">دوست دارم؛ نه فقط برای لحظه‌های قشنگ،<br>بلکه چون بودنت روزای معمولی رو هم قشنگ‌تر می‌کنه. 💗<br>ممنون که هستی!</div>
+<div class="stars"></div>
+
+<div class="container">
+
+ <div class="small">A SPECIAL PLACE FOR YOU</div>
+
+ <div class="heart" onclick="secret()">❤️</div>
+
+ <h1>فاطمه جان</h1>
+
+ <div class="names">
+ محمد طاها <span style="color:#ff83bd">❤️</span> فاطمه
+ </div>
+
+ <p>
+ از بین تمام اتفاق‌های دنیا،<br>
+ آشنایی با تو یکی از قشنگ‌ترین‌هاست.
+ <br>
+ این صفحه فقط برای تو ساخته شده 🌷
+ </p>
+
+ <button onclick="openLetter()">
+ 💌 نامه مخصوص تو
+ </button>
+
+ <button onclick="surprise()">
+ ✨ یه سورپرایز
+ </button>
+
+ <div class="letter" id="letter">
+ فاطمه عزیزم ❤️<br>
+ شاید نتونم همیشه تمام حرف‌های دلم رو بگم،
+ اما می‌خوام بدونی که بودنت برام ارزشمنده.
+ <br>
+ امیدوارم همیشه خوشحال باشی،
+ همیشه بخندی و به آرزوهات برسی.
+ <br>
+ با عشق،
+ <br>
+ <strong>محمد طاها ❤️</strong>
+ </div>
+
+ <div class="footer">
+ MADE WITH LOVE BY MOHAMMAD TAHA
+ </div>
+
 </div>
+
 <script>
-for(let i=0;i<24;i++){let h=document.createElement('span');h.className='heart';h.textContent=['♥','♡','💗','💕'][i%4];h.style.left=Math.random()*100+'vw';h.style.animationDuration=(7+Math.random()*9)+'s';h.style.animationDelay=(-Math.random()*14)+'s';h.style.fontSize=(16+Math.random()*22)+'px';document.body.appendChild(h)}
+function openLetter(){
+ let box=document.getElementById("letter");
+ box.style.display="block";
+}
+
+function surprise(){
+ alert("فاطمه! تو یکی از قشنگ‌ترین اتفاق‌های زندگی محمد طاهایی ❤️");
+}
+
+function secret(){
+ alert("یه نفر اینجا هست که خیلی دوستت داره... اونم محمد طاهاست! 💗");
+}
+
+function createHeart(){
+ let h=document.createElement("div");
+ h.className="floating";
+ h.innerHTML=["❤️","💗","💕","💖","✨"][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+"vw";
+ h.style.fontSize=(18+Math.random()*25)+"px";
+ h.style.animationDuration=(5+Math.random()*5)+"s";
+ document.body.appendChild(h);
+ setTimeout(()=>h.remove(),10000);
+}
+
+setInterval(createHeart,450);
 </script>
+
 </body>
 </html>
