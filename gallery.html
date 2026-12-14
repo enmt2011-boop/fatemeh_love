@@ -3,113 +3,100 @@
 <html lang="fa" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>گالری خاطرات فاطمه ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;700;900&display=swap');
 
+<style>
 *{box-sizing:border-box}
 body{
- margin:0;color:white;font-family:Vazirmatn,sans-serif;
- background:radial-gradient(circle at top,#42154f,#10091d 55%,#080611);
+ margin:0;
+ background:linear-gradient(135deg,#10000e,#240018,#080808);
+ color:white;
+ font-family:tahoma;
  min-height:100vh;
+ padding:25px;
 }
-header{
- padding:20px;text-align:center;
- border-bottom:1px solid #ffffff20;
- background:#10091dbb;backdrop-filter:blur(15px);
-}
-h1{font-size:clamp(27px,6vw,45px);color:#ff91c9}
-header p{color:#cdbbd5}
+header{text-align:center;padding:25px}
+h1{color:#ff4d9d}
+header p{color:#d8b8cb}
 .back{
- display:inline-block;text-decoration:none;color:white;
- padding:11px 22px;border-radius:30px;
- background:linear-gradient(100deg,#ff4fa3,#985cff);
- margin-top:12px;
+ display:inline-block;
+ color:white;
+ text-decoration:none;
+ background:#a90052;
+ padding:12px 22px;
+ border-radius:25px;
 }
-.container{max-width:1050px;margin:auto;padding:30px 18px}
-.heading{text-align:center;margin:20px}
-.heading h2{color:#ff9bd0}
 .gallery{
- display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
- gap:20px;
+ max-width:900px;
+ margin:35px auto;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:18px;
 }
 .photo{
- position:relative;overflow:hidden;border-radius:22px;
- background:#ffffff0d;border:1px solid #ffffff25;
- padding:10px;cursor:pointer;transition:.3s;
- box-shadow:0 10px 35px #0005;
+ width:100%;
+ height:230px;
+ object-fit:cover;
+ border-radius:18px;
+ border:1px solid #ff4d9d;
+ cursor:pointer;
+ transition:.3s;
 }
-.photo:hover{transform:translateY(-7px);border-color:#ff77bd}
-.photo img{
- width:100%;height:230px;object-fit:cover;
- border-radius:15px;display:block;
+.photo:hover{transform:scale(1.03)}
+.viewer{
+ display:none;
+ position:fixed;
+ inset:0;
+ background:#000e;
+ align-items:center;
+ justify-content:center;
+ z-index:10;
+ padding:15px;
 }
-.placeholder{
- height:230px;border-radius:15px;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;gap:12px;
- background:linear-gradient(140deg,#57205f,#24143d,#9c376c);
- font-size:55px;
+.viewer img{
+ max-width:95%;
+ max-height:80vh;
+ border-radius:15px;
 }
-.caption{text-align:center;padding:12px;color:#ffd2e8}
-#viewer{
- display:none;position:fixed;inset:0;z-index:10;
- background:#05030bee;align-items:center;
- justify-content:center;padding:20px;
+.close{
+ position:absolute;
+ top:20px;
+ right:25px;
+ font-size:35px;
+ color:white;
+ cursor:pointer;
 }
-#viewer img{max-width:95%;max-height:80vh;border-radius:18px}
-#close{
- position:absolute;top:20px;right:25px;
- font-size:35px;color:white;background:none;border:0;
+@media(max-width:500px){
+ .gallery{grid-template-columns:1fr}
 }
-footer{text-align:center;color:#a99bb5;padding:30px}
 </style>
 </head>
-<body>
 
+<body>
 <header>
- <h1>گالری خاطرات فاطمه 💗</h1>
- <p>یه گوشه کوچیک برای ثبت لحظه‌های قشنگ</p>
- <a class="back" href="index.html">برگشت به صفحه اصلی</a>
+<h1>❤️ گالری خاطرات فاطمه ❤️</h1>
+<p>هر عکس، یک خاطره قشنگ...</p>
+<a class="back" href="index.html">بازگشت به خانه</a>
 </header>
 
-<div class="container">
- <div class="heading">
-  <h2>لحظه‌های دوست‌داشتنی ✨</h2>
-  <p>به‌زودی عکس‌های قشنگ اینجا قرار می‌گیرن.</p>
- </div>
-
- <div class="gallery">
-  <div class="photo">
-   <div class="placeholder">🌸<small>خاطره اول</small></div>
-   <div class="caption">قشنگ‌ترین لحظه‌ها</div>
-  </div>
-  <div class="photo">
-   <div class="placeholder">🦋<small>خاطره دوم</small></div>
-   <div class="caption">دنیای رنگی ما</div>
-  </div>
-  <div class="photo">
-   <div class="placeholder">🌙<small>خاطره سوم</small></div>
-   <div class="caption">شب‌های پر از خاطره</div>
-  </div>
-  <div class="photo">
-   <div class="placeholder">💎<small>خاطره چهارم</small></div>
-   <div class="caption">لحظه‌های خاص</div>
-  </div>
-</div>
+<div class="gallery">
+<img class="photo" src="IMG20260717_132841_657.jpg" onclick="openPhoto(this)">
+<img class="photo" src="IMG20260717_132844_734.jpg" onclick="openPhoto(this)">
 </div>
 
-<div id="viewer" onclick="closeViewer()">
- <button id="close" onclick="closeViewer()">×</button>
- <img id="largeImage" alt="تصویر بزرگ">
+<div class="viewer" id="viewer" onclick="closePhoto()">
+<span class="close">×</span>
+<img id="bigPhoto" src="" alt="عکس خاطره">
 </div>
-
-<footer>محمد طاها ❤️ فاطمه</footer>
 
 <script>
-function closeViewer(){
- document.getElementById('viewer').style.display='none';
+function openPhoto(img){
+ document.getElementById("bigPhoto").src=img.src;
+ document.getElementById("viewer").style.display="flex";
+}
+function closePhoto(){
+ document.getElementById("viewer").style.display="none";
 }
 </script>
 </body>
