@@ -5,136 +5,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دنیای فاطمه ❤️</title>
-<style>
-@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
-
-:root{
-  --pink:#ff4fa3;
-  --purple:#9b5cff;
-  --bg:#090713;
-  --glass:rgba(255,255,255,.07);
-}
-*{box-sizing:border-box}
-body{
-  margin:0;
-  background:radial-gradient(ellipse at top,#29113e,#090713 65%);
-  color:white;
-  font-family:Vazirmatn,sans-serif;
-  min-height:100vh;
-  overflow-x:hidden;
-}
-button{font-family:inherit;cursor:pointer}
-header{
-  position:sticky;top:0;z-index:10;
-  display:flex;justify-content:space-between;align-items:center;
-  padding:13px 5%;
-  background:rgba(10,6,20,.82);
-  backdrop-filter:blur(16px);
-  border-bottom:1px solid #ffffff15;
-}
-.logo{font-size:21px;font-weight:900;color:#ff8ac5}
-.logo span{color:white}
-nav{display:flex;gap:8px;flex-wrap:wrap}
-nav button{
-  background:transparent;color:#ddd;border:0;
-  padding:8px 11px;border-radius:20px;font-size:12px;
-}
-nav button:hover,nav button.active{
-  background:#ff4fa333;color:#ff9bce;
-}
-section{
-  display:none;min-height:82vh;
-  padding:65px 7% 90px;
-  animation:appear .5s ease;
-}
-section.active{display:block}
-@keyframes appear{
-  from{opacity:0;transform:translateY(15px)}
-  to{opacity:1;transform:translateY(0)}
-}
-.hero{
-  min-height:80vh;display:flex;flex-direction:column;
-  align-items:center;justify-content:center;text-align:center;
-}
-.eyebrow{color:#ff8ac5;letter-spacing:3px;font-size:12px}
-h1{font-size:clamp(35px,8vw,70px);margin:14px 0}
-.gradient{
-  background:linear-gradient(90deg,#ff80bd,#b38aff,#ff80bd);
-  background-clip:text;-webkit-background-clip:text;color:transparent;
-}
-.subtitle{color:#c9bfd5;max-width:550px;line-height:2}
-.glow{
-  box-shadow:0 0 30px #ff4fa333,0 0 80px #9b5cff22;
-}
-.btn{
-  border:0;border-radius:30px;padding:13px 25px;
-  background:linear-gradient(100deg,#ff4fa3,#9b5cff);
-  color:white;font-size:14px;font-weight:800;
-  margin:8px;transition:.25s;
-}
-.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
-.btn.secondary{background:#ffffff12;border:1px solid #ffffff25}
-.heart-big{
-  font-size:75px;filter:drop-shadow(0 0 20px #ff4fa3);
-  animation:pulse 1.5s infinite;
-}
-@keyframes pulse{50%{transform:scale(1.15)}}
-.section-title{text-align:center;margin-bottom:35px}
-.section-title h2{font-size:32px;margin:5px}
-.section-title p{color:#aaa}
-.grid{
-  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
-  gap:17px;max-width:1000px;margin:auto;
-}
-.card{
-  background:var(--glass);border:1px solid #ffffff17;
-  border-radius:22px;padding:25px;text-align:center;
-  backdrop-filter:blur(12px);transition:.3s;
-}
-.card:hover{transform:translateY(-6px);border-color:#ff75b866}
-.card .emoji{font-size:38px}
-.card h3{color:#ff9bce}
-.card p{color:#c8bfd1;line-height:1.9;font-size:14px}
-.panel{
-  max-width:650px;margin:20px auto;padding:30px;
-  background:var(--glass);border:1px solid #ffffff20;
-  border-radius:25px;text-align:center;line-height:2.2;
-}
-.envelope{
-  font-size:100px;cursor:pointer;transition:.3s;
-  display:inline-block;
-}
-.envelope:hover{transform:scale(1.1) rotate(-5deg)}
-.hidden{display:none!important}
-.message{
-  background:#ffffff0d;border-radius:18px;padding:20px;
-  margin-top:20px;color:#ffe0ef;line-height:2;
-}
-#randomMessage{font-size:19px;color:#ffadd4;min-height:70px}
-.game-area{
-  max-width:600px;margin:auto;text-align:center;
-  background:var(--glass);padding:25px;border-radius:25px;
-}
-#heartGame{
-  font-size:48px;background:transparent;border:0;
-  margin:10px;animation:pulse 1s infinite;
-}
-footer{text-align:center;color:#8f829e;padding:25px;font-size:12px}
-.floating{
-  position:fixed;bottom:-40px;pointer-events:none;
-  animation:floatUp linear forwards;z-index:0;opacity:.65;
-}
-@keyframes floatUp{
-  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
-}
-main,header,footer{position:relative;z-index:1}
-@media(max-width:600px){
- header{align-items:flex-start;gap:8px;flex-direction:column}
- nav{width:100%;justify-content:center}
- nav button{font-size:11px;padding:7px}
- section{padding:45px 5%}
-}
-</style>
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
@@ -150,6 +21,7 @@ main,header,footer{position:relative;z-index:1}
 </header>
 
 <main>
+
 <section id="home" class="active">
  <div class="hero">
    <div class="eyebrow">A LITTLE WORLD FOR YOU</div>
@@ -159,7 +31,7 @@ main,header,footer{position:relative;z-index:1}
     اینجا یه دنیای کوچیکه که با کلی عشق و ذوق ساخته شده؛
     هر گوشه‌ش یه سورپرایز برای تو داره.
    </p>
-   <button class="btn glow" onclick="showPage('surprise')">بریم سورپرایزها ✨</button>
+   <button class="btn" onclick="showPage('surprise')">بریم سورپرایزها ✨</button>
    <button class="btn secondary" onclick="showPage('letter')">یه نامه برام داری؟ 💌</button>
  </div>
 </section>
@@ -233,7 +105,7 @@ main,header,footer{position:relative;z-index:1}
  <div class="panel">
   <div style="font-size:65px">🫙</div>
   <div id="randomMessage">منتظر یه پیام قشنگی؟</div>
-  <button class="btn glow" onclick="newMessage()">پیام بعدی ✨</button>
+  <button class="btn" onclick="newMessage()">پیام بعدی ✨</button>
  </div>
 </section>
 
@@ -249,9 +121,9 @@ main,header,footer{position:relative;z-index:1}
   <button id="heartGame" onclick="addScore()">💗</button>
   <br>
   <button class="btn secondary" onclick="resetGame()">شروع دوباره</button>
-  <div class="message">رکورد این بازی فقط دست خودته! 🏆</div>
  </div>
 </section>
+
 </main>
 
 <footer>
@@ -259,62 +131,6 @@ main,header,footer{position:relative;z-index:1}
 <br>F ❤️ F | یک دنیای کوچک و خاص
 </footer>
 
-<script>
-function showPage(id,btn){
- document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
- document.getElementById(id).classList.add('active');
- document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
- if(btn) btn.classList.add('active');
- else{
-  document.querySelectorAll('nav button').forEach(b=>{
-   if(b.getAttribute('onclick')?.includes("'"+id+"'")) b.classList.add('active');
-  });
- }
- window.scrollTo({top:0,behavior:'smooth'});
-}
-function reveal(id){
- const el=document.getElementById(id);
- el.classList.toggle('hidden');
-}
-function openLetter(){
- document.getElementById('letterText').classList.toggle('hidden');
-}
-const messages=[
- "لبخندت می‌تونه یه روز معمولی رو قشنگ‌تر کنه 🌸",
- "امیدوارم امروزت پر از خبرهای خوب باشه 💗",
- "هیچ روز قشنگی بدون یه لبخند کامل نیست ✨",
- "تو ارزشمندتری از چیزی که فکر می‌کنی 💎",
- "به آرزوهات ایمان داشته باش، می‌تونی بهشون برسی 🦋",
- "یه دنیا اتفاق خوب منتظرته 🌈",
- "این پیام فقط برای اینه که بدونی به یادت بودم ❤️"
-];
-function newMessage(){
- const m=messages[Math.floor(Math.random()*messages.length)];
- document.getElementById('randomMessage').textContent=m;
-}
-let score=0;
-function addScore(){
- score++;
- document.getElementById('score').textContent=score;
- const h=document.getElementById('heartGame');
- h.textContent=['💗','💖','💕','💘','❤️'][Math.floor(Math.random()*5)];
-}
-function resetGame(){
- score=0;
- document.getElementById('score').textContent=score;
- document.getElementById('heartGame').textContent='💗';
-}
-function floatingHeart(){
- const h=document.createElement('div');
- h.className='floating';
- h.textContent=['💗','💕','💜','✨','🌸'][Math.floor(Math.random()*5)];
- h.style.left=Math.random()*100+'vw';
- h.style.fontSize=(14+Math.random()*22)+'px';
- h.style.animationDuration=(5+Math.random()*6)+'s';
- document.body.appendChild(h);
- setTimeout(()=>h.remove(),11000);
-}
-setInterval(floatingHeart,650);
-</script>
+<script src="script.js"></script>
 </body>
 </html>
