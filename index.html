@@ -5,296 +5,316 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>دنیای فاطمه ❤️</title>
-
 <style>
+@import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800;900&display=swap');
+
+:root{
+  --pink:#ff4fa3;
+  --purple:#9b5cff;
+  --bg:#090713;
+  --glass:rgba(255,255,255,.07);
+}
 *{box-sizing:border-box}
-
 body{
- margin:0;
- min-height:100vh;
- color:white;
- font-family:Tahoma,sans-serif;
- background:
- linear-gradient(rgba(8,5,15,.65),rgba(8,5,15,.75)),
- url("background.jpg") center center / cover fixed no-repeat;
- overflow-x:hidden;
+  margin:0;
+  background:radial-gradient(ellipse at top,#29113e,#090713 65%);
+  color:white;
+  font-family:Vazirmatn,sans-serif;
+  min-height:100vh;
+  overflow-x:hidden;
 }
-
-/* صفحه ورود - بدون تغییر */
-#intro{
- position:fixed;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:20px;
- background:radial-gradient(circle,#351020,#08070c 75%);
- transition:.8s;
+button{font-family:inherit;cursor:pointer}
+header{
+  position:sticky;top:0;z-index:10;
+  display:flex;justify-content:space-between;align-items:center;
+  padding:13px 5%;
+  background:rgba(10,6,20,.82);
+  backdrop-filter:blur(16px);
+  border-bottom:1px solid #ffffff15;
 }
-#intro.hide{opacity:0;visibility:hidden}
-
-.small{color:#ff9ab9;letter-spacing:2px;font-size:12px}
-
-h1{
- font-size:clamp(35px,9vw,65px);
- text-shadow:0 0 25px #ff174f;
+.logo{font-size:21px;font-weight:900;color:#ff8ac5}
+.logo span{color:white}
+nav{display:flex;gap:8px;flex-wrap:wrap}
+nav button{
+  background:transparent;color:#ddd;border:0;
+  padding:8px 11px;border-radius:20px;font-size:12px;
 }
-
-button{
- border:1px solid #ff527b;color:white;
- background:linear-gradient(120deg,#a50038,#5c174c);
- padding:14px 24px;border-radius:30px;
- font-size:15px;cursor:pointer;
- box-shadow:0 0 20px #ff174f55;
- margin:5px;transition:.3s;
+nav button:hover,nav button.active{
+  background:#ff4fa333;color:#ff9bce;
 }
-button:active{transform:scale(.95)}
-
-main{
- width:min(94%,650px);
- margin:35px auto;text-align:center;
+section{
+  display:none;min-height:82vh;
+  padding:65px 7% 90px;
+  animation:appear .5s ease;
 }
-
-.card{
- padding:25px 18px;
- border:1px solid #ffffff35;
- border-radius:25px;
- background:rgba(15,8,20,.48);
- backdrop-filter:blur(15px);
- -webkit-backdrop-filter:blur(15px);
- box-shadow:0 0 45px #a0003840;
-}
-
-.heart{
- font-size:52px;display:inline-block;
- animation:pulse 1.5s infinite;
- filter:drop-shadow(0 0 15px #ff174f);
-}
-@keyframes pulse{50%{transform:scale(1.2)}}
-
-h2{font-size:30px;color:#ffb1c8}
-p{line-height:2.2;color:#f2dce5}
-.names{font-size:22px;color:#ff9bb9;margin:20px}
-
-.buttons{
- display:flex;gap:10px;
- justify-content:center;flex-wrap:wrap
-}
-
-.panel{
- display:none;margin-top:22px;padding:22px 15px;
- border-radius:20px;background:#250d1be8;
- border:1px solid #ff527b66;
- animation:appear .6s ease;
-}
-.panel.show{display:block}
-
+section.active{display:block}
 @keyframes appear{
- from{opacity:0;transform:translateY(20px)}
- to{opacity:1;transform:translateY(0)}
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
 }
-
-.signature{color:#ff9bb9;margin-top:20px}
-
-/* دختر کارتونی */
-.girl{
- position:relative;width:145px;height:190px;
- margin:25px auto 10px;
- animation:bounce 2s infinite ease-in-out;
+.hero{
+  min-height:80vh;display:flex;flex-direction:column;
+  align-items:center;justify-content:center;text-align:center;
 }
-@keyframes bounce{50%{transform:translateY(-9px)}}
-
-.girl-hair{
- position:absolute;width:91px;height:100px;
- background:#46221e;border-radius:48% 48% 38% 38%;
- top:7px;left:27px;z-index:1;
+.eyebrow{color:#ff8ac5;letter-spacing:3px;font-size:12px}
+h1{font-size:clamp(35px,8vw,70px);margin:14px 0}
+.gradient{
+  background:linear-gradient(90deg,#ff80bd,#b38aff,#ff80bd);
+  background-clip:text;-webkit-background-clip:text;color:transparent;
 }
-
-.girl-face{
- position:absolute;width:76px;height:78px;
- background:#ffd2b5;border-radius:50%;
- top:18px;left:34px;z-index:2;
- box-shadow:inset 0 -4px #f4b99e;
+.subtitle{color:#c9bfd5;max-width:550px;line-height:2}
+.glow{
+  box-shadow:0 0 30px #ff4fa333,0 0 80px #9b5cff22;
 }
-
-.girl-fringe{
- position:absolute;top:15px;left:40px;
- width:64px;height:28px;background:#46221e;
- border-radius:50% 50% 40% 40%;z-index:3;
+.btn{
+  border:0;border-radius:30px;padding:13px 25px;
+  background:linear-gradient(100deg,#ff4fa3,#9b5cff);
+  color:white;font-size:14px;font-weight:800;
+  margin:8px;transition:.25s;
 }
-
-.girl-eyes{
- position:absolute;top:49px;left:52px;
- font-size:15px;color:#36201e;z-index:4;
+.btn:hover{transform:translateY(-3px);filter:brightness(1.15)}
+.btn.secondary{background:#ffffff12;border:1px solid #ffffff25}
+.heart-big{
+  font-size:75px;filter:drop-shadow(0 0 20px #ff4fa3);
+  animation:pulse 1.5s infinite;
 }
-
-.girl-cheeks{
- position:absolute;top:62px;left:43px;
- color:#f18a9a;font-size:12px;z-index:4;
+@keyframes pulse{50%{transform:scale(1.15)}}
+.section-title{text-align:center;margin-bottom:35px}
+.section-title h2{font-size:32px;margin:5px}
+.section-title p{color:#aaa}
+.grid{
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));
+  gap:17px;max-width:1000px;margin:auto;
 }
-
-.girl-smile{
- position:absolute;top:69px;left:65px;
- color:#ad5262;z-index:4;
+.card{
+  background:var(--glass);border:1px solid #ffffff17;
+  border-radius:22px;padding:25px;text-align:center;
+  backdrop-filter:blur(12px);transition:.3s;
 }
-
-.girl-body{
- position:absolute;width:73px;height:65px;
- background:#ff75a7;border-radius:25px 25px 12px 12px;
- top:94px;left:35px;z-index:2;
+.card:hover{transform:translateY(-6px);border-color:#ff75b866}
+.card .emoji{font-size:38px}
+.card h3{color:#ff9bce}
+.card p{color:#c8bfd1;line-height:1.9;font-size:14px}
+.panel{
+  max-width:650px;margin:20px auto;padding:30px;
+  background:var(--glass);border:1px solid #ffffff20;
+  border-radius:25px;text-align:center;line-height:2.2;
 }
-
-.girl-arm{
- position:absolute;top:91px;left:94px;
- font-size:32px;transform-origin:bottom left;
- animation:wave .7s infinite alternate;z-index:5;
+.envelope{
+  font-size:100px;cursor:pointer;transition:.3s;
+  display:inline-block;
 }
-
-@keyframes wave{
- from{transform:rotate(-25deg)}
- to{transform:rotate(25deg)}
+.envelope:hover{transform:scale(1.1) rotate(-5deg)}
+.hidden{display:none!important}
+.message{
+  background:#ffffff0d;border-radius:18px;padding:20px;
+  margin-top:20px;color:#ffe0ef;line-height:2;
 }
-
-.girl-bow{
- position:absolute;top:0;left:86px;
- font-size:28px;z-index:5;
+#randomMessage{font-size:19px;color:#ffadd4;min-height:70px}
+.game-area{
+  max-width:600px;margin:auto;text-align:center;
+  background:var(--glass);padding:25px;border-radius:25px;
 }
-
-.girl-heart{
- position:absolute;top:120px;left:0;
- animation:float 2s infinite;
+#heartGame{
+  font-size:48px;background:transparent;border:0;
+  margin:10px;animation:pulse 1s infinite;
 }
-
-@keyframes float{50%{transform:translateY(-12px)}}
-
-footer{
- font-size:11px;color:#e5b7cc;
- margin:30px 0;
+footer{text-align:center;color:#8f829e;padding:25px;font-size:12px}
+.floating{
+  position:fixed;bottom:-40px;pointer-events:none;
+  animation:floatUp linear forwards;z-index:0;opacity:.65;
 }
-
-.float-heart{
- position:fixed;bottom:-30px;
- pointer-events:none;z-index:1;
- animation:floatUp linear forwards;
-}
-
 @keyframes floatUp{
- to{transform:translateY(-110vh) rotate(360deg);opacity:0}
+  to{transform:translateY(-110vh) rotate(360deg);opacity:0}
 }
-
-/* نمایش بهتر در موبایل */
+main,header,footer{position:relative;z-index:1}
 @media(max-width:600px){
- body{background-attachment:scroll}
- main{margin:20px auto}
- .card{padding:22px 14px}
+ header{align-items:flex-start;gap:8px;flex-direction:column}
+ nav{width:100%;justify-content:center}
+ nav button{font-size:11px;padding:7px}
+ section{padding:45px 5%}
 }
 </style>
 </head>
-
 <body>
 
-<!-- صفحه ورود بدون تغییر -->
-<div id="intro">
- <div class="small">A SPECIAL WORLD FOR YOU</div>
- <div class="heart">❤️</div>
- <h1>فاطمه جان</h1>
- <p>یه دنیای کوچیک فقط برای تو ساختم...</p>
- <button onclick="enterSite()">ورود به دنیای من ✨</button>
-</div>
+<header>
+  <div class="logo">F<span>❤️</span>F</div>
+  <nav>
+    <button class="active" onclick="showPage('home',this)">خانه</button>
+    <button onclick="showPage('surprise',this)">سورپرایزها</button>
+    <button onclick="showPage('letter',this)">نامه من</button>
+    <button onclick="showPage('messages',this)">پیام‌ها</button>
+    <button onclick="showPage('game',this)">بازی</button>
+  </nav>
+</header>
 
 <main>
-
-<div class="girl">
- <div class="girl-hair"></div>
- <div class="girl-face"></div>
- <div class="girl-fringe"></div>
- <div class="girl-eyes">• •</div>
- <div class="girl-cheeks">●　●</div>
- <div class="girl-smile">⌣</div>
- <div class="girl-body"></div>
- <div class="girl-arm">👋</div>
- <div class="girl-bow">🎀</div>
- <div class="girl-heart">💗</div>
-</div>
-
-<div class="card">
- <div class="small">WELCOME TO YOUR SPECIAL WORLD</div>
- <div class="heart">❤️</div>
- <h2>فاطمه جان</h2>
-
- <div class="names">محمد طاها ❤️ فاطمه</div>
-
- <p>
- از بین تمام اتفاق‌های دنیا،<br>
- آشنایی با تو یکی از قشنگ‌ترین‌هاست.<br>
- این صفحه فقط برای تو ساخته شده 🌷
- </p>
-
- <div class="buttons">
-  <button onclick="togglePanel('letter')">💌 نامه مخصوص تو</button>
-  <button onclick="surprise()">✨ سورپرایز من</button>
+<section id="home" class="active">
+ <div class="hero">
+   <div class="eyebrow">A LITTLE WORLD FOR YOU</div>
+   <div class="heart-big">💗</div>
+   <h1>سلام <span class="gradient">فاطمه جان</span></h1>
+   <p class="subtitle">
+    اینجا یه دنیای کوچیکه که با کلی عشق و ذوق ساخته شده؛
+    هر گوشه‌ش یه سورپرایز برای تو داره.
+   </p>
+   <button class="btn glow" onclick="showPage('surprise')">بریم سورپرایزها ✨</button>
+   <button class="btn secondary" onclick="showPage('letter')">یه نامه برام داری؟ 💌</button>
  </div>
+</section>
 
- <div class="panel" id="letter">
-  <h3>یه حرف از ته دل...</h3>
-  <p>
-   فاطمه عزیزم ❤️<br>
-   شاید نتونم همیشه تمام حرف‌های دلم رو بگم،
-   اما می‌خوام بدونی که بودنت برام ارزشمنده.
-   امیدوارم همیشه خوشحال باشی،
-   به آرزوهات برسی و لبخند از روی لبت محو نشه.
-  </p>
-  <div class="signature">با عشق، محمد طاها ❤️</div>
+<section id="surprise">
+ <div class="section-title">
+  <div class="eyebrow">SPECIAL MOMENTS</div>
+  <h2>جعبه سورپرایزها 🎁</h2>
+  <p>هر کدوم رو باز کنی یه چیز قشنگ منتظرته!</p>
  </div>
-
- <div class="panel" id="surprise">
-  <div class="heart">💖</div>
-  <h3>یه سورپرایز کوچولو!</h3>
-  <p>
-   از بین تمام آدم‌های این دنیا،<br>
-   تو یکی از خاص‌ترین آدم‌های دنیای منی.<br>
-   این سایت یه یادگاری کوچیک برای توئه ❤️
-  </p>
-  <div class="signature">فقط برای فاطمه 🌹</div>
+ <div class="grid">
+  <div class="card">
+   <div class="emoji">🌹</div>
+   <h3>هدیه اول</h3>
+   <p>یه پیام مخصوص تو</p>
+   <button class="btn" onclick="reveal('gift1')">باز کردن</button>
+   <div id="gift1" class="message hidden">بودنت یکی از قشنگ‌ترین اتفاق‌های زندگی منه ❤️</div>
+  </div>
+  <div class="card">
+   <div class="emoji">🌙</div>
+   <h3>هدیه دوم</h3>
+   <p>یه آرزوی قشنگ</p>
+   <button class="btn" onclick="reveal('gift2')">باز کردن</button>
+   <div id="gift2" class="message hidden">امیدوارم همیشه دلت آروم و روزهات پر از اتفاق‌های خوب باشه ✨</div>
+  </div>
+  <div class="card">
+   <div class="emoji">💎</div>
+   <h3>هدیه سوم</h3>
+   <p>یه حقیقت کوچیک</p>
+   <button class="btn" onclick="reveal('gift3')">باز کردن</button>
+   <div id="gift3" class="message hidden">این سایت شاید کوچیک باشه، ولی برای ساختنش کلی ذوق داشتم!</div>
+  </div>
+  <div class="card">
+   <div class="emoji">🦋</div>
+   <h3>هدیه چهارم</h3>
+   <p>یه جمله مخفی</p>
+   <button class="btn" onclick="reveal('gift4')">باز کردن</button>
+   <div id="gift4" class="message hidden">تو لایق بهترین لبخندها و قشنگ‌ترین روزهایی 💜</div>
+  </div>
  </div>
-</div>
+</section>
 
-<footer>MADE WITH LOVE BY MOHAMMAD TAHA ❤️</footer>
+<section id="letter">
+ <div class="section-title">
+  <div class="eyebrow">A SECRET LETTER</div>
+  <h2>یه نامه برای تو 💌</h2>
+  <p>روی پاکت بزن تا نامه باز بشه...</p>
+ </div>
+ <div class="panel">
+  <div class="envelope" onclick="openLetter()">💌</div>
+  <div id="letterText" class="message hidden">
+   فاطمه جان،
+   <br>
+   شاید نتونم همیشه با کلمات همه چیز رو توضیح بدم،
+   ولی می‌خوام بدونی که بودنت برام ارزشمنده.
+   امیدوارم همیشه بخندی، به آرزوهات برسی و روزهای قشنگی پیش روت باشه.
+   <br><br>
+   دوستت دارم ❤️
+   <br>
+   از طرف محمد طاها
+  </div>
+ </div>
+</section>
 
+<section id="messages">
+ <div class="section-title">
+  <div class="eyebrow">RANDOM LOVE NOTES</div>
+  <h2>بطری پیام‌ها 🧸</h2>
+  <p>هر بار یه پیام تازه برات ظاهر می‌شه.</p>
+ </div>
+ <div class="panel">
+  <div style="font-size:65px">🫙</div>
+  <div id="randomMessage">منتظر یه پیام قشنگی؟</div>
+  <button class="btn glow" onclick="newMessage()">پیام بعدی ✨</button>
+ </div>
+</section>
+
+<section id="game">
+ <div class="section-title">
+  <div class="eyebrow">A LITTLE GAME</div>
+  <h2>شکار قلب‌ها 💖</h2>
+  <p>ببین چند تا قلب می‌تونی جمع کنی!</p>
+ </div>
+ <div class="game-area">
+  <h3>امتیاز: <span id="score">0</span></h3>
+  <p>روی قلب‌ها بزن و امتیازت رو بیشتر کن.</p>
+  <button id="heartGame" onclick="addScore()">💗</button>
+  <br>
+  <button class="btn secondary" onclick="resetGame()">شروع دوباره</button>
+  <div class="message">رکورد این بازی فقط دست خودته! 🏆</div>
+ </div>
+</section>
 </main>
 
+<footer>
+ساخته شده با کلی ذوق توسط محمد طاها ❤️ برای فاطمه
+<br>F ❤️ F | یک دنیای کوچک و خاص
+</footer>
+
 <script>
-function enterSite(){
- document.getElementById("intro").classList.add("hide");
+function showPage(id,btn){
+ document.querySelectorAll('section').forEach(s=>s.classList.remove('active'));
+ document.getElementById(id).classList.add('active');
+ document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+ if(btn) btn.classList.add('active');
+ else{
+  document.querySelectorAll('nav button').forEach(b=>{
+   if(b.getAttribute('onclick')?.includes("'"+id+"'")) b.classList.add('active');
+  });
+ }
+ window.scrollTo({top:0,behavior:'smooth'});
 }
-
-function togglePanel(id){
- const panel=document.getElementById(id);
- panel.classList.toggle("show");
-
- document.querySelectorAll(".panel").forEach(p=>{
-  if(p.id!==id)p.classList.remove("show");
- });
+function reveal(id){
+ const el=document.getElementById(id);
+ el.classList.toggle('hidden');
 }
-
-function surprise(){
- document.getElementById("surprise").classList.add("show");
- document.getElementById("letter").classList.remove("show");
-
- for(let i=0;i<20;i++)createHeart();
+function openLetter(){
+ document.getElementById('letterText').classList.toggle('hidden');
 }
-
-function createHeart(){
- const h=document.createElement("div");
- h.className="float-heart";
- h.textContent=["❤️","💗","💕","✨","💖"][Math.floor(Math.random()*5)];
- h.style.left=Math.random()*100+"vw";
- h.style.fontSize=(15+Math.random()*22)+"px";
- h.style.animationDuration=(4+Math.random()*4)+"s";
-
+const messages=[
+ "لبخندت می‌تونه یه روز معمولی رو قشنگ‌تر کنه 🌸",
+ "امیدوارم امروزت پر از خبرهای خوب باشه 💗",
+ "هیچ روز قشنگی بدون یه لبخند کامل نیست ✨",
+ "تو ارزشمندتری از چیزی که فکر می‌کنی 💎",
+ "به آرزوهات ایمان داشته باش، می‌تونی بهشون برسی 🦋",
+ "یه دنیا اتفاق خوب منتظرته 🌈",
+ "این پیام فقط برای اینه که بدونی به یادت بودم ❤️"
+];
+function newMessage(){
+ const m=messages[Math.floor(Math.random()*messages.length)];
+ document.getElementById('randomMessage').textContent=m;
+}
+let score=0;
+function addScore(){
+ score++;
+ document.getElementById('score').textContent=score;
+ const h=document.getElementById('heartGame');
+ h.textContent=['💗','💖','💕','💘','❤️'][Math.floor(Math.random()*5)];
+}
+function resetGame(){
+ score=0;
+ document.getElementById('score').textContent=score;
+ document.getElementById('heartGame').textContent='💗';
+}
+function floatingHeart(){
+ const h=document.createElement('div');
+ h.className='floating';
+ h.textContent=['💗','💕','💜','✨','🌸'][Math.floor(Math.random()*5)];
+ h.style.left=Math.random()*100+'vw';
+ h.style.fontSize=(14+Math.random()*22)+'px';
+ h.style.animationDuration=(5+Math.random()*6)+'s';
  document.body.appendChild(h);
- setTimeout(()=>h.remove(),8500);
+ setTimeout(()=>h.remove(),11000);
 }
-
-setInterval(createHeart,650);
+setInterval(floatingHeart,650);
 </script>
-
 </body>
 </html>
